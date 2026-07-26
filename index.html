@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krishna Daju · Burtibang Stationary</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ---------- RESET & BASE ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: #f5f0eb;
+      color: #1a1a2e;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ---------- TOP BAR (contact + logo) ---------- */
+    .top-bar {
+      background: #1a1a2e;
+      color: #f0e6d8;
+      padding: 0.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      border-bottom: 3px solid #e6a817;
+      position: relative;
+      z-index: 10;
+    }
+
+    .top-bar .contact i {
+      margin-right: 6px;
+      color: #e6a817;
+    }
+
+    .top-bar .contact span {
+      margin-right: 1.5rem;
+    }
+
+    .top-bar .social-top a {
+      color: #f0e6d8;
+      margin-left: 1rem;
+      transition: all 0.3s;
+      font-size: 1rem;
+    }
+
+    .top-bar .social-top a:hover {
+      color: #e6a817;
+      transform: scale(1.2);
+    }
+
+    /* ---------- HERO / HEADER ---------- */
+    .hero {
+      background: linear-gradient(135deg, #2d1b0e 0%, #4a2c1a 50%, #1a1a2e 100%);
+      padding: 2.5rem 5% 3rem;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      border-bottom: 6px solid #e6a817;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 50%, rgba(230, 168, 23, 0.08), transparent 60%),
+                  radial-gradient(circle at 80% 50%, rgba(230, 168, 23, 0.05), transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    /* Animated Logo */
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: floatIn 1s ease;
+    }
+
+    @keyframes floatIn {
+      0% { opacity: 0; transform: translateY(-30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo-icon {
+      font-size: 4.5rem;
+      color: #e6a817;
+      filter: drop-shadow(0 0 30px rgba(230, 168, 23, 0.3));
+      animation: logoPulse 3s infinite alternate ease-in-out;
+      transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      cursor: default;
+    }
+
+    .logo-icon:hover {
+      transform: rotate(15deg) scale(1.1);
+      filter: drop-shadow(0 0 50px rgba(230, 168, 23, 0.6));
+    }
+
+    @keyframes logoPulse {
+      0% { transform: scale(1) rotate(0deg); }
+      100% { transform: scale(1.05) rotate(4deg); }
+    }
+
+    .logo-text {
+      text-align: left;
+    }
+
+    .logo-text h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: #f0e6d8;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .logo-text h1 span {
+      color: #e6a817;
+      position: relative;
+    }
+
+    .logo-text h1 span::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: #e6a817;
+      border-radius: 4px;
+      animation: underlineGlow 2s infinite alternate;
+    }
+
+    @keyframes underlineGlow {
+      0% { width: 0%; left: 0; }
+      100% { width: 100%; left: 0; }
+    }
+
+    .logo-text .tagline {
+      font-size: 1.1rem;
+      color: #d4c5b0;
+      font-weight: 300;
+      letter-spacing: 2px;
+      margin-top: 0.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.2rem;
+      justify-content: center;
+    }
+
+    .logo-text .tagline i {
+      color: #e6a817;
+      margin-right: 4px;
+    }
+
+    /* ---------- MAIN NAV (categories) ---------- */
+    .category-nav {
+      background: #fff;
+      padding: 1rem 5%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem 1.5rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 2px solid #e6a817;
+    }
+
+    .category-nav a {
+      text-decoration: none;
+      color: #2d1b0e;
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 40px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 1px solid transparent;
+    }
+
+    .category-nav a i {
+      color: #e6a817;
+      font-size: 1rem;
+    }
+
+    .category-nav a:hover {
+      background: rgba(230, 168, 23, 0.08);
+      border-color: #e6a817;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(230, 168, 23, 0.15);
+    }
+
+    .category-nav a.active {
+      background: #e6a817;
+      color: #fff;
+      border-color: #e6a817;
+    }
+
+    .category-nav a.active i {
+      color: #fff;
+    }
+
+    /* ---------- MAIN CONTENT ---------- */
+    .main-content {
+      padding: 2.5rem 5% 3rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Welcome section */
+    .welcome {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.8s ease;
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .welcome h2 {
+      font-size: 2.2rem;
+      color: #1a1a2e;
+      margin-bottom: 0.5rem;
+    }
+
+    .welcome h2 i {
+      color: #e6a817;
+      margin-right: 10px;
+    }
+
+    .welcome p {
+      color: #5a4a3a;
+      font-size: 1.05rem;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* Category Grid */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1.5rem;
+    }
+
+    .category-card {
+      background: #fff;
+      border-radius: 1.8rem;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid rgba(0, 0, 0, 0.02);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      animation: cardPop 0.6s ease backwards;
+    }
+
+    .category-card:nth-child(1) { animation-delay: 0.05s; }
+    .category-card:nth-child(2) { animation-delay: 0.12s; }
+    .category-card:nth-child(3) { animation-delay: 0.19s; }
+    .category-card:nth-child(4) { animation-delay: 0.26s; }
+    .category-card:nth-child(5) { animation-delay: 0.33s; }
+    .category-card:nth-child(6) { animation-delay: 0.40s; }
+    .category-card:nth-child(7) { animation-delay: 0.47s; }
+    .category-card:nth-child(8) { animation-delay: 0.54s; }
+
+    @keyframes cardPop {
+      0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .category-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #e6a817, #f5c542);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .category-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .category-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+      border-color: rgba(230, 168, 23, 0.15);
+    }
+
+    .category-card .icon {
+      font-size: 3.2rem;
+      color: #e6a817;
+      margin-bottom: 0.8rem;
+      display: inline-block;
+      transition: transform 0.4s ease;
+    }
+
+    .category-card:hover .icon {
+      transform: rotate(10deg) scale(1.1);
+    }
+
+    .category-card h3 {
+      font-size: 1.3rem;
+      color: #1a1a2e;
+      margin-bottom: 0.4rem;
+    }
+
+    .category-card p {
+      color: #6a5a4a;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .category-card .item-tags {
+      margin-top: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      justify-content: center;
+    }
+
+    .category-card .item-tags span {
+      background: rgba(230, 168, 23, 0.08);
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      color: #4a3a2a;
+      font-weight: 500;
+      border: 1px solid rgba(230, 168, 23, 0.06);
+    }
+
+    /* ---------- FEATURES / INFO ---------- */
+    .info-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin: 3rem 0 2rem;
+    }
+
+    .info-box {
+      background: #fff;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+      border: 1px solid rgba(0, 0, 0, 0.02);
+      transition: all 0.3s ease;
+    }
+
+    .info-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.04);
+    }
+
+    .info-box i {
+      font-size: 2.2rem;
+      color: #e6a817;
+      margin-bottom: 0.5rem;
+    }
+
+    .info-box h4 {
+      font-size: 1rem;
+      color: #1a1a2e;
+    }
+
+    .info-box p {
+      font-size: 0.85rem;
+      color: #6a5a4a;
+    }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      background: #1a1a2e;
+      color: #d4c5b0;
+      padding: 2.5rem 5% 2rem;
+      border-top: 4px solid #e6a817;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer h4 {
+      color: #f0e6d8;
+      margin-bottom: 0.8rem;
+      font-size: 1.1rem;
+    }
+
+    .footer h4 i {
+      color: #e6a817;
+      margin-right: 8px;
+    }
+
+    .footer p, .footer li {
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: #b0a090;
+    }
+
+    .footer ul {
+      list-style: none;
+    }
+
+    .footer ul li i {
+      color: #e6a817;
+      margin-right: 8px;
+      width: 20px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 1.5rem;
+      margin-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      font-size: 0.8rem;
+      color: #8a7a6a;
+    }
+
+    .footer-bottom i {
+      color: #e6a817;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 768px) {
+      .top-bar {
+        flex-direction: column;
+        gap: 0.3rem;
+        text-align: center;
+        padding: 0.5rem 1rem;
+      }
+      .top-bar .contact span {
+        margin-right: 0.8rem;
+        font-size: 0.75rem;
+      }
+      .logo-text h1 {
+        font-size: 2.2rem;
+      }
+      .logo-icon {
+        font-size: 3.2rem;
+      }
+      .category-nav {
+        gap: 0.4rem 0.8rem;
+        padding: 0.6rem 1rem;
+      }
+      .category-nav a {
+        font-size: 0.75rem;
+        padding: 0.3rem 0.6rem;
+      }
+      .welcome h2 {
+        font-size: 1.6rem;
+      }
+      .category-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .category-card {
+        padding: 1.5rem 1rem;
+      }
+      .category-card .icon {
+        font-size: 2.4rem;
+      }
+      .info-section {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .category-grid {
+        grid-template-columns: 1fr;
+      }
+      .info-section {
+        grid-template-columns: 1fr;
+      }
+      .logo-text h1 {
+        font-size: 1.8rem;
+      }
+      .logo-text .tagline {
+        font-size: 0.9rem;
+      }
+      .hero {
+        padding: 1.5rem 1rem;
+      }
+      .main-content {
+        padding: 1.5rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="contact">
+      <span><i class="fas fa-phone"></i> 061-412345</span>
+      <span><i class="fas fa-map-marker-alt"></i> Burtibang, Nepal</span>
+      <span><i class="fas fa-clock"></i> 7:00 AM – 8:00 PM</span>
+    </div>
+    <div class="social-top">
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-content">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <i class="fas fa-store"></i>
+        </div>
+        <div class="logo-text">
+          <h1>Krishna <span>Daju</span></h1>
+          <div class="tagline">
+            <span><i class="fas fa-pen"></i> Stationary</span>
+            <span><i class="fas fa-futbol"></i> Sports</span>
+            <span><i class="fas fa-music"></i> Musical</span>
+            <span><i class="fas fa-gift"></i> Gifts</span>
+            <span><i class="fas fa-camera"></i> Photo Studio</span>
+            <span><i class="fas fa-pray"></i> Pooja Items</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CATEGORY NAV (sticky) -->
+  <nav class="category-nav">
+    <a href="#" class="active"><i class="fas fa-th-large"></i> All</a>
+    <a href="#"><i class="fas fa-pen"></i> Stationary</a>
+    <a href="#"><i class="fas fa-futbol"></i> Sports</a>
+    <a href="#"><i class="fas fa-music"></i> Musical</a>
+    <a href="#"><i class="fas fa-gift"></i> Gifts</a>
+    <a href="#"><i class="fas fa-camera"></i> Photo Studio</a>
+    <a href="#"><i class="fas fa-pray"></i> Pooja</a>
+    <a href="#"><i class="fas fa-ellipsis-h"></i> More</a>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- WELCOME -->
+    <div class="welcome">
+      <h2><i class="fas fa-handshake"></i> Welcome to Krishna Daju</h2>
+      <p>Your one-stop destination in Burtibang for quality stationary, sports gear, musical instruments, gifts, photo studio, pooja items, and much more. Serving the community with a smile!</p>
+    </div>
+
+    <!-- CATEGORY GRID -->
+    <div class="category-grid">
+
+      <!-- 1. Stationary -->
+      <div class="category-card">
+        <div class="icon"><i class="fas fa-pen-fancy"></i></div>
+        <h3>Stationary</h3>
+        <p>Notebooks, pens, art supplies, office essentials &amp; school materials.</p>
+        <div class="item-tags">
+          <span>Notebooks</span>
+          <span>Pens</span>
+          <span>Art</span>
+          <span>Office</span>
+        </div>
+      </div>
+
+      <!-- 2. Sports -->
+      <div class="category-card">
+        <div class="icon"><i class="fas fa-futbol"></i></div>
+        <h3>Sports Items</h3>
+        <p>Football, cricket, basketball, badminton, gym equipment &amp; more.</p>
+        <div class="item-tags">
+          <span>Football</span>
+          <span>Cricket</span>
+          <span>Badminton</span>
+          <span>Gym</span>
+        </div>
+      </div>
+
+      <!-- 3. Musical Instruments -->
+      <div class="category-card">
+        <div class="icon"><i class="fas fa-guitar"></i></div>
+        <h3>Musical Instruments</h3>
+        <p>Guitars, keyboards, drums, harmoniums, microphones &amp; accessories.</p>
+        <div class="item-tags">
+          <span>Guitar</span>
+          <span>Keyboard</span>
+          <span>Drums</span>
+          <span>Harmonium</span>
+        </div>
+      </div>
+
+      <!-- 4. Gifts -->
+      <div class="category-card">
+        <div class="icon"><i class="fas fa-gift"></i></div>
+        <h3>Gift Items</h3>
+        <p>Personalized gifts, mugs, frames, trophies, soft toys &amp; hampers.</p>
+        <div class="item-tags">
+          <span>Personalized</span>
+          <span>Trophies</span>
+          <span>Soft Toys</span>
+          <span>Hampers</span>
+        </div>
+      </div>
+
+      <!-- 5. Photo Studio -->
+      <div class="category-card">
+        <div class="icon"><i class="fas fa-camera-retro"></i></div>
+        <h3>Photo Studio</h3>
+        <p>Passport photos, family portraits, wedding shoots, photo editing &amp; prints.</p>
+        <div class="item-tags">
+          <span>Passport</span>
+          <span>Portraits</span>
+          <span>Wedding</span>
+          <span>Prints</span>
+        </div>
+      </div>
+
+      <!-- 6. Pooja / Worshipping -->
+      <div class="category-card">
+        <div class="icon"><i class="fas fa-praying-hands"></i></div>
+        <h3>Worshipping Items</h3>
+        <p>Incense, diyas, idols, prayer beads, puja thali &amp; spiritual books.</p>
+        <div class="item-tags">
+          <span>Incense</span>
+          <span>Diyas</span>
+          <span>Idols</span>
+          <span>Puja Thali</span>
+        </div>
+      </div>
+
+      <!-- 7. Books & Magazines -->
+      <div class="category-card">
+        <div class="icon"><i class="fas fa-book-open"></i></div>
+        <h3>Books &amp; Magazines</h3>
+        <p>Educational, novels, children's books, magazines, and Nepali literature.</p>
+        <div class="item-tags">
+          <span>Educational</span>
+          <span>Novels</span>
+          <span>Children</span>
+          <span>Nepali</span>
+        </div>
+      </div>
+
+      <!-- 8. Toys & Games -->
+      <div class="category-card">
+        <div class="icon"><i class="fas fa-puzzle-piece"></i></div>
+        <h3>Toys &amp; Games</h3>
+        <p>Puzzles, board games, action figures, educational toys &amp; outdoor play.</p>
+        <div class="item-tags">
+          <span>Puzzles</span>
+          <span>Board Games</span>
+          <span>Action Figures</span>
+          <span>Educational</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- INFO SECTION -->
+    <div class="info-section">
+      <div class="info-box">
+        <i class="fas fa-truck"></i>
+        <h4>Free Delivery</h4>
+        <p>In Burtibang &amp; surrounding areas</p>
+      </div>
+      <div class="info-box">
+        <i class="fas fa-award"></i>
+        <h4>Quality Guarantee</h4>
+        <p>Trusted since 2015</p>
+      </div>
+      <div class="info-box">
+        <i class="fas fa-wallet"></i>
+        <h4>Affordable Prices</h4>
+        <p>Best rates in town</p>
+      </div>
+      <div class="info-box">
+        <i class="fas fa-smile"></i>
+        <h4>Friendly Service</h4>
+        <p>Your local family shop</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h4><i class="fas fa-store"></i> Krishna Daju</h4>
+        <p>Burtibang, Nepal<br>Your trusted community shop since 2015.</p>
+        <p style="margin-top:0.5rem;"><i class="fas fa-phone"></i> 061-412345<br><i class="fas fa-envelope"></i> krishnadj@shop.com</p>
+      </div>
+      <div>
+        <h4><i class="fas fa-box-open"></i> Categories</h4>
+        <ul>
+          <li><i class="fas fa-pen"></i> Stationary</li>
+          <li><i class="fas fa-futbol"></i> Sports</li>
+          <li><i class="fas fa-music"></i> Musical</li>
+          <li><i class="fas fa-gift"></i> Gifts</li>
+          <li><i class="fas fa-camera"></i> Photo Studio</li>
+          <li><i class="fas fa-pray"></i> Pooja Items</li>
+        </ul>
+      </div>
+      <div>
+        <h4><i class="fas fa-clock"></i> Hours</h4>
+        <ul>
+          <li><i class="fas fa-sun"></i> Mon–Sat: 7:00 AM – 8:00 PM</li>
+          <li><i class="fas fa-moon"></i> Sunday: 8:00 AM – 5:00 PM</li>
+          <li><i class="fas fa-calendar-day"></i> Holidays: Open</li>
+        </ul>
+      </div>
+      <div>
+        <h4><i class="fas fa-share-alt"></i> Connect</h4>
+        <p>Follow us on social media for updates &amp; offers.</p>
+        <div style="margin-top:0.5rem; display:flex; gap:0.8rem; font-size:1.4rem;">
+          <a href="#" style="color:#e6a817;"><i class="fab fa-facebook"></i></a>
+          <a href="#" style="color:#e6a817;"><i class="fab fa-instagram"></i></a>
+          <a href="#" style="color:#e6a817;"><i class="fab fa-youtube"></i></a>
+          <a href="#" style="color:#e6a817;"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <i class="fas fa-crown"></i> &copy; 2026 Krishna Daju · Burtibang, Nepal. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Smooth scroll & hover effects (optional) -->
+  <script>
+    // Category nav active state
+    document.querySelectorAll('.category-nav a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelectorAll('.category-nav a').forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // Animated counter for fun (just visual)
+    const cards = document.querySelectorAll('.category-card');
+    cards.forEach((card, index) => {
+      card.style.animationDelay = `${0.05 + index * 0.07}s`;
+    });
+  </script>
+</body>
+</html>
